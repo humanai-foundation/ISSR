@@ -133,11 +133,7 @@ def plot_speaker_charts(df):
         df.groupby(["speaker_id", "sentiment_category"]).size().unstack(fill_value=0)
     )
 
-    intensity_scores = (
-        df.groupby("speaker_id")["sentiment_score"]
-        .apply(lambda x: x.abs().mean())
-        .reset_index()
-    )
+    intensity_scores = df.groupby("speaker_id")["tone_intensity"].mean().reset_index()
     intensity_scores.columns = ["speaker_id", "intensity"]
 
     # --- Create a unified, distinct color map for all speakers ---
